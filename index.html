@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Πάμε για ψώνια!</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="game">
+
+<div id="game">
+
+    <!-- Αρχικό μενού -->
+    <div id="menu">
+
+        <h1>🛒 Πάμε για ψώνια!</h1>
+
+        <h2>Διάλεξε παιχνίδι</h2>
+
+        <button id="shoppingModeButton">
+            🛍️ Αγορά φαγητών
+        </button>
+
+        <button id="sandwichModeButton">
+            🥪 Φτιάξε το δικό σου σάντουιτς
+        </button>
+		
+		<!-- Ρυθμίσεις χρημάτων -->
+		<div id="moneySettings">
+
+			<h2>Τι είδους χρήματα θα χρησιμοποιηθούν;</h2>
+
+			<label>
+				<input type="radio" name="moneyDifficulty" value="euros" checked>
+				Μόνο ευρώ
+			</label>
+
+			<label>
+				<input type="radio" name="moneyDifficulty" value="simpleCoins">
+				Ευρώ + 20λ και 50λ
+			</label>
+
+			<label>
+				<input type="radio" name="moneyDifficulty" value="allCoins">
+				Όλα τα κέρματα
+			</label>
+			
+			<div id="totalSettings">
+
+				<h2>Εμφάνιση συνολικού ποσού</h2>
+
+				<label>
+					<input type="radio" name="showTotal" value="yes" checked>
+					Να εμφανίζεται
+				</label>
+
+				<label>
+					<input type="radio" name="showTotal" value="no">
+					Να μην εμφανίζεται
+				</label>
+
+			</div>
+
+		</div>
+
+    </div>
+
+
+    <!-- Οθόνη παιχνιδιού -->
+	<div id="gameScreen" style="display: none;">
+
+		<!-- Χρήματα που πληρώνω -->
+		<div id="paymentArea">
+
+			<h2>Χρήματα που πληρώνω</h2>
+
+			<div id="paymentMoney">
+				<!-- Τα χρήματα που επιλέγει ο παίκτης θα εμφανίζονται εδώ -->
+			</div>
+			
+			<!-- Φαγητά που αγοράζω -->
+			<div id="foodArea">
+
+				<h2>Φαγητά που αγοράζω</h2>
+
+				<div id="foodItems">
+					<!-- Τα φαγητά και οι τιμές θα εμφανίζονται εδώ -->
+				</div>
+
+				<div id="totalArea">
+					<span id="totalPrice">0,00 €</span>
+				</div>
+				
+				<!-- Χρήματα που έχω διαθέσιμα -->
+				<div id="availableMoneyArea">
+
+					<h2>Χρήματα που έχω</h2>
+
+					<div id="availableMoney">
+						<!-- Τα διαθέσιμα χρήματα θα εμφανίζονται εδώ -->
+					</div>
+					
+					<!-- Κουμπιά παιχνιδιού -->
+					<div id="gameButtons">
+
+						<button id="submitButton">
+							Υποβολή απάντησης
+						</button>
+
+						<button id="nextButton" style="display: none;">
+							Επόμενο
+						</button>
+
+					</div>
+
+					<div id="answerMessage"></div>
+
+				</div>
+
+			</div>
+
+		</div>
+
+	</div>
+
+</div>
+
+
+    </div>
+
+    <script src="lists.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
