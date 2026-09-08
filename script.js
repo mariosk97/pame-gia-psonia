@@ -14,6 +14,7 @@ const nextButton = document.getElementById("nextButton");
 const answerMessage = document.getElementById("answerMessage");
 
 
+
 // ========================================
 // ΧΡΗΜΑΤΑ
 // ========================================
@@ -42,6 +43,7 @@ let roundFinished = false;
 // ========================================
 
 let moneyDifficulty = "euros";
+let productCount = 3;
 
 
 // ========================================
@@ -55,8 +57,25 @@ let showTotal = true;
 // ΕΠΙΛΟΓΗ ΔΥΣΚΟΛΙΑΣ ΧΡΗΜΑΤΩΝ
 // ========================================
 
-const moneyDifficultyOptions =
-    document.querySelectorAll('input[name="moneyDifficulty"]');
+const moneyDifficultyOptions = document.querySelectorAll('input[name="moneyDifficulty"]');
+
+	
+// ========================================
+// ΕΠΙΛΟΓΗ ΑΡΙΘΜΟΥ ΠΡΟΪΟΝΤΩΝ
+// ========================================
+
+const productCountOptions = document.querySelectorAll('input[name="productCount"]');
+
+
+productCountOptions.forEach(function(option) {
+
+    option.addEventListener("change", function() {
+
+        productCount = Number(this.value);
+
+    });
+
+});	
 
 
 moneyDifficultyOptions.forEach(function(option) {
@@ -188,6 +207,10 @@ function createShoppingRound() {
 // ΤΥΧΑΙΑ ΦΑΓΗΤΑ
 // ========================================
 
+// ========================================
+// ΤΥΧΑΙΑ ΦΑΓΗΤΑ
+// ========================================
+
 function getRandomFoods() {
 
     let suitableFoods = [];
@@ -201,10 +224,10 @@ function getRandomFoods() {
 
         suitableFoods = foods.filter(function(food) {
 
-            return Number.isInteger(
-                Math.round(food.price * 100)
-            ) &&
-            Math.round(food.price * 100) % 100 === 0;
+            const cents =
+                Math.round(food.price * 100);
+
+            return cents % 100 === 0;
 
         });
 
@@ -219,7 +242,8 @@ function getRandomFoods() {
 
         suitableFoods = foods.filter(function(food) {
 
-            const cents = Math.round(food.price * 100);
+            const cents =
+                Math.round(food.price * 100);
 
             return cents % 10 === 0;
 
@@ -239,20 +263,22 @@ function getRandomFoods() {
     }
 
 
-    // Αν δεν υπάρχουν αρκετά κατάλληλα
-    // φαγητά, χρησιμοποιούμε όσα υπάρχουν.
-    if (suitableFoods.length < 3) {
-
-        suitableFoods = [...foods];
-
-    }
-
+    // ----------------------------------------
+    // ΑΝΑΚΑΤΕΜΑ
+    // ----------------------------------------
 
     const shuffledFoods =
         [...suitableFoods].sort(() => Math.random() - 0.5);
 
 
-    return shuffledFoods.slice(0, 3);
+	// ----------------------------------------
+	// ΕΠΙΛΟΓΗ ΑΡΙΘΜΟΥ ΠΡΟΪΟΝΤΩΝ
+	// ----------------------------------------
+
+	const numberToDisplay =
+		Math.min(productCount, shuffledFoods.length);
+
+	return shuffledFoods.slice(0, numberToDisplay);
 
 }
 
